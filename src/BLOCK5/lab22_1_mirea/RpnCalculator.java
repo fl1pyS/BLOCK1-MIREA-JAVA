@@ -11,8 +11,7 @@ public class RpnCalculator {
         for (String token : expression.trim().split("\\s+")) {
             if (token.length() == 1 && "+-*/".contains(token)) {
                 if (stack.size() < 2) {
-                    throw new IllegalArgumentException(
-                            "Невозможно выполнить POP для пустого стека.");
+                    throw new IllegalArgumentException("Невозможно выполнить POP для пустого стека.");
                 }
                 double right = stack.pop();
                 double left = stack.pop();

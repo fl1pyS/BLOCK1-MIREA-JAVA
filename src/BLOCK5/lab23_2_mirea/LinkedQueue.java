@@ -3,9 +3,6 @@ public class LinkedQueue extends AbstractQueue {
     private static class Node {
         private final Object value;
         private Node next;
-
-
-
         Node(Object value) { this.value = value; }
     }
     private Node head;
