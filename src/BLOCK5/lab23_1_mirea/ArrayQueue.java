@@ -4,14 +4,14 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 
 public class ArrayQueue {
-    // head — индекс начала очереди.
-    // size — число элементов от 0 до длины массива.
-    // После конца массива продолжаем с начала.
+    // head - индекс начала очереди
+    // size - число элементов
+    // После конца массива продолжаем с начала
     private Object[] items = new Object[4];
     private int head;
     private int size;
 
-    // Добавляет элемент в конец. Размер увеличивается на один. Передавать null нельзя.
+    // Добавляет элемент в конец
     public void enqueue(Object value) {
         Objects.requireNonNull(value, "Нельзя добавить null.");
         if (size == items.length) {
@@ -27,7 +27,7 @@ public class ArrayQueue {
         size++;
     }
 
-    // Возвращает первый элемент без удаления. Очередь должна быть непустой.
+    // возвращает первый элемент без удаления
     public Object element() {
         if (isEmpty()) {
             throw new NoSuchElementException("Очередь пуста.");
@@ -38,8 +38,8 @@ public class ArrayQueue {
 
 
 
-    // Удаляет и возвращает первый элемент. Очередь должна быть непустой.
-    // Размер уменьшается на один.
+    // Удаляет и возвращает первый элемент
+    // Размер уменьшается на один
     public Object dequeue() {
         Object first = element();
         items[head] = null;
@@ -47,15 +47,15 @@ public class ArrayQueue {
         size--;
         return first;
     }
-    // Возвращает количество элементов.
+    // количество элементов
     public int size() {
         return size;
     }
-    // Возвращает true, если очередь пуста.
+    // true если очередь пуста
     public boolean isEmpty() {
         return size == 0;
     }
-    // Очищает очередь. Размер становится равен нулю.
+    // Очищает очередь
     public void clear() {
         Arrays.fill(items, null);
         head = 0;
