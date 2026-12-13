@@ -16,7 +16,6 @@ public class ArrayQueue extends AbstractQueue {
         items[(head + size()) % items.length] = value;
     }
 
-
     protected Object first() { return items[head]; }
     protected void removeFirst() {
         items[head] = null;
